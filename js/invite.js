@@ -43,15 +43,15 @@
   var meter = '<div class="baddie__meter-label">BADDIE METER</div>' +
     '<div class="meter" role="img" aria-label="Baddie meter: 5 out of 5">' + [1, 2, 3, 4, 5].map(function () { return paw(20); }).join('') + '</div>';
   $('#baddies').innerHTML = cfg.baddies.map(function (b) {
-    var photo = (!veiled && b.photo)
-      ? '<img src="' + esc(b.photo) + '" alt="' + esc(b.name) + '" loading="lazy">'
-      : '[Photo]';
+    var src = veiled ? (b.shadow || '') : (b.photo || b.shadow || '');
+    var alt = veiled ? 'A faceless baddie, classified' : b.name;
+    var photo = src ? '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy">' : '[Photo]';
     var who = veiled
-      ? '<div class="italic muted" style="font-size:17px">Revealed on the night</div>'
+      ? '<div class="italic muted" style="font-size:17px">Unmasked at the lunch</div>'
       : '<div class="baddie__nick">' + esc(b.nick) + '</div><div class="baddie__name">' + esc(b.name) + '</div>';
     return '<li class="baddie">' +
       '<div class="baddie__photo"><div class="baddie__inner">' + photo +
-      (veiled ? '<div class="baddie__veil">CLASSIFIED</div>' : '') + '</div></div>' +
+      (veiled ? '<div class="baddie__veil" aria-hidden="true"><span>CLASSIFIED</span></div>' : '') + '</div></div>' +
       who + meter +
       '<div class="baddie__role">' + esc(b.role) + '</div></li>';
   }).join('');
@@ -61,6 +61,8 @@
     var p = cfg.poisons[btn.getAttribute('data-poison')];
     $('.poison__name', btn).textContent = p.name;
     $('.poison__dish', btn).textContent = p.dish;
+    var img = $('.poison__img', btn);
+    if (p.photo) { img.src = p.photo; img.alt = p.dish; } else { img.remove(); }
   });
 
   /* ---------- RSVP ---------- */

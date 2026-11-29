@@ -26,7 +26,7 @@ window.INVITE_CONFIG = {
     // (e.g. https://maps.app.goo.gl/xxxx). Takes priority over `address`.
     // If both are empty the OPEN MAPS button is hidden — better than a wrong pin.
     mapsUrl: 'https://www.google.com/maps?sca_esv=404a6062959aa475&udm=local&fvr=1&pvq=Cg0vZy8xMXZ5dnBoajVq&vet=10CAAQoqAOahcKEwjI9_7X756YAxUAAAAAHQAAAAAQLg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=my&sa=X&ftid=0x31da15004e8d2809:0x10214a5b819129e1',
-    rsvpBy: 'Tuesday, 1 December'
+    rsvpBy: 'Wednesday, 9 December'
   },
 
   // RSVP backend. Leave empty to store answers only in the guest's own browser
@@ -39,16 +39,18 @@ window.INVITE_CONFIG = {
   whatsappNumber: '601124198132',
 
   poisons: {
-    A: { name: 'Black Truffle Seduction', dish: 'Truffle mushroom pasta' },
-    B: { name: 'The Wild Hunt', dish: 'Herb-crusted chicken with seasonal vegetables' }
+    A: { name: 'Seoul Savage', dish: 'Yangnyeom chicken with garlic asparagus and rice', photo: 'assets/poisons/seoul-savage.jpg' },
+    B: { name: 'Tuscan Temptress', dish: 'Creamy Tuscan butter chicken with rice and spicy garlic broccoli', photo: 'assets/poisons/tuscan-temptress.jpg' }
   },
 
+  // photo  = shown when surpriseMode is false.
+  // shadow = faceless silhouette shown when surpriseMode is true (also the fallback when photo is empty).
   baddies: [
-    { nick: 'Mimi Fang', name: 'Syamimi Izzati', role: 'The Pocket Panther', photo: '' },
-    { nick: 'Nadia Sabre', name: 'Nur Iszzatul Nadia', role: 'Queen of the Den', photo: '' },
-    { nick: 'Frankie Blaze', name: 'Frankline', role: 'The Spotlight Tigress', photo: '' },
-    { nick: 'Tasya Purr', name: 'Amira Natasya', role: 'The Velvet Claw', photo: '' },
-    { nick: 'Tifa Prowl', name: 'Amirahtifah', role: 'The List Lioness', photo: '' },
-    { nick: 'Syah Riot', name: 'Nur Syahidah', role: 'The Laughing Leopard', photo: '' }
+    { nick: 'Isz Nadia', name: 'Nadia', role: 'Queen of the Den', photo: 'assets/baddies/nadia.jpg', shadow: 'assets/baddies/nadia-shadow.jpg' },
+    { nick: 'Mimi Fang', name: 'Syamimi', role: 'The Pocket Panther', photo: 'assets/baddies/mimi.jpg', shadow: 'assets/baddies/mimi-shadow.jpg' },
+    { nick: 'Frankie Blaze', name: 'Franline', role: 'The Spotlight Tigress', photo: 'assets/baddies/frankie.jpg', shadow: 'assets/baddies/frankie-shadow.jpg' },
+    { nick: 'Mira Purr', name: 'Amira', role: 'The Velvet Claw', photo: 'assets/baddies/mira.jpg', shadow: 'assets/baddies/mira-shadow.jpg' },
+    { nick: 'Tifa Prowl', name: 'Atifah', role: 'The List Lioness', photo: 'assets/baddies/tifa.jpg', shadow: 'assets/baddies/tifa-shadow.jpg' },
+    { nick: 'Syah Riot', name: 'Syahidah', role: 'The Laughing Leopard', photo: 'assets/baddies/syah.jpg', shadow: 'assets/baddies/syah-shadow.jpg' }
   ]
 };
