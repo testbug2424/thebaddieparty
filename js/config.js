@@ -40,10 +40,10 @@ window.INVITE_CONFIG = {
 
   // The anthem: starts when the guest taps UNLOCK on the cover (phones only allow sound after a tap)
   // and keeps playing through the invitation. A round button turns it off and on.
-  // audioUrl empty = Apple's official 30-second preview of title + artist, looped.
-  // Full song: add an MP3 to assets/ and set e.g. audioUrl: 'assets/maneater.mp3'
-  // (anyone can then download it from the public repo: see README). title '' turns the music off.
-  song: { title: 'Maneater', artist: 'Nelly Furtado', audioUrl: '' },
+  // audioUrl = the song file in the repo (anyone can download it from the public repo: see README).
+  // Empty, or if the file fails to load = Apple's official 30-second preview of title + artist.
+  // Either way it loops. Set both audioUrl and title to '' to turn the music off.
+  song: { title: 'Maneater', artist: 'Nelly Furtado', audioUrl: 'assets/maneater.mp3' },
 
   poisons: {
     A: { name: 'Seoul Savage', dish: 'Yangnyeom chicken with garlic asparagus and rice', photo: 'assets/poisons/seoul-savage.jpg' },

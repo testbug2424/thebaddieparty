@@ -6,8 +6,8 @@
  * cover.js then opens the invitation on top of the cover page, so the music keeps playing.
  * Opened on its own, the invitation shows a sound button instead (body[data-anthem="button"]).
  *
- * Source: song.audioUrl if set (an MP3 in the repo), otherwise Apple's official
- * 30-second preview of song.title by song.artist, looped.
+ * Source: song.audioUrl if set (an MP3 in the repo), otherwise (or if the MP3 fails to load)
+ * Apple's official 30-second preview of song.title by song.artist. Either way it loops.
  */
 (function () {
   var song = (window.INVITE_CONFIG || {}).song || {};
@@ -19,7 +19,7 @@
   var buttonPage = document.body.getAttribute('data-anthem') === 'button';
   var audio = new Audio();
   audio.loop = true;
-  audio.preload = 'auto';
+  audio.preload = 'metadata'; // the song itself only downloads once the guest starts it
 
   var hasSource = false;   // the song's URL is known
   var wanted = false;      // the guest started the music and hasn't paused it
@@ -146,7 +146,14 @@
   });
   audio.addEventListener('play', render);
   audio.addEventListener('pause', render);
-  audio.addEventListener('error', function () { if (hasSource) { wanted = false; render(); } });
+  // If the MP3 can't load, fall back to Apple's 30-second preview.
+  var triedPreview = !song.audioUrl || !(song.title && song.artist);
+  audio.addEventListener('error', function () {
+    if (!hasSource) return; // the silent clip, not the song
+    if (!triedPreview) { triedPreview = true; hasSource = false; lookupPreview(); render(); return; }
+    wanted = false;
+    render();
+  });
 
   if (song.audioUrl) setSource(song.audioUrl, '');
   else lookupPreview();
