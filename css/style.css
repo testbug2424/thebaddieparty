@@ -372,12 +372,12 @@ h2.section-title { margin: 0; font-family: var(--display); font-weight: 500; fon
 @keyframes rise2{0%{transform:translate3d(0,0,0) scale(1);opacity:0}12%{opacity:1}100%{transform:translate3d(-10px,-85px,0) scale(.3);opacity:0}
 }
 
-/* ---------- rising embers (from design) — reuses the .petal spans ---------- */
-.embers .petal{top:auto !important;bottom:-12px;width:4px !important;height:4px !important;border-radius:50% !important;background:#F3C46B !important;box-shadow:0 0 7px 2px rgba(240,138,36,.75);opacity:0;-webkit-animation-name:emberrise !important;animation-name:emberrise !important;-webkit-animation-timing-function:ease-out !important;animation-timing-function:ease-out !important}
+/* ---------- falling embers (from design) — reuses the .petal spans ---------- */
+.embers .petal{top:-12px !important;bottom:auto;width:4px !important;height:4px !important;border-radius:50% !important;background:#F3C46B !important;box-shadow:0 0 7px 2px rgba(240,138,36,.75);opacity:0;-webkit-animation-name:emberrise !important;animation-name:emberrise !important;-webkit-animation-timing-function:ease-out !important;animation-timing-function:ease-out !important}
 .embers .petal.r{width:3px !important;height:3px !important;background:#FF9A3C !important;box-shadow:0 0 6px 2px rgba(200,40,40,.7)}
 .embers .petal.g{width:5px !important;height:5px !important;background:#FFE3A1 !important}
-@-webkit-keyframes emberrise{0%{-webkit-transform:translate3d(0,0,0) scale(1);opacity:0}8%{opacity:1}40%{-webkit-transform:translate3d(14px,-42vh,0) scale(.9);opacity:.9}70%{-webkit-transform:translate3d(-10px,-74vh,0) scale(.6);opacity:.6}100%{-webkit-transform:translate3d(6px,-108vh,0) scale(.2);opacity:0}}
-@keyframes emberrise{0%{transform:translate3d(0,0,0) scale(1);opacity:0}8%{opacity:1}40%{transform:translate3d(14px,-42vh,0) scale(.9);opacity:.9}70%{transform:translate3d(-10px,-74vh,0) scale(.6);opacity:.6}100%{transform:translate3d(6px,-108vh,0) scale(.2);opacity:0}}
+@-webkit-keyframes emberrise{0%{-webkit-transform:translate3d(0,0,0) scale(1);opacity:0}8%{opacity:1}40%{-webkit-transform:translate3d(14px,42vh,0) scale(.9);opacity:.95}70%{-webkit-transform:translate3d(-10px,74vh,0) scale(.7);opacity:.7}100%{-webkit-transform:translate3d(6px,110vh,0) scale(.4);opacity:0}}
+@keyframes emberrise{0%{transform:translate3d(0,0,0) scale(1);opacity:0}8%{opacity:1}40%{transform:translate3d(14px,42vh,0) scale(.9);opacity:.95}70%{transform:translate3d(-10px,74vh,0) scale(.7);opacity:.7}100%{transform:translate3d(6px,110vh,0) scale(.4);opacity:0}}
 
 @media (prefers-reduced-motion: reduce) {
   .petals { display: none; }

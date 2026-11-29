@@ -25,7 +25,7 @@ window.INVITE_CONFIG = {
     // Exact Google Maps link: open the place in Google Maps → Share → Copy link
     // (e.g. https://maps.app.goo.gl/xxxx). Takes priority over `address`.
     // If both are empty the OPEN MAPS button is hidden — better than a wrong pin.
-    mapsUrl: 'https://www.google.com/maps?sca_esv=404a6062959aa475&udm=local&fvr=1&pvq=Cg0vZy8xMXZ5dnBoajVq&vet=10CAAQoqAOahcKEwjI9_7X756YAxUAAAAAHQAAAAAQLg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=my&sa=X&ftid=0x31da15004e8d2809:0x10214a5b819129e1',
+    mapsUrl: 'https://www.google.com/maps?um=1&ie=UTF-8&fb=1&gl=my&sa=X&geocode=KVFfh4J6FdoxMV1MFRSht5a0&daddr=PLO+428,+Jalan+Besi+1,+Kawasan+Perindustrian+Pasir+Gudang,+81700+Pasir+Gudang,+Johor+Darul+Ta%27zim',
     rsvpBy: 'Wednesday, 9 December'
   },
 
@@ -51,6 +51,6 @@ window.INVITE_CONFIG = {
     { nick: 'Frankie Blaze', name: 'Franline', role: 'The Spotlight Tigress', photo: 'assets/baddies/frankie.jpg', shadow: 'assets/baddies/frankie-shadow.jpg' },
     { nick: 'Mira Purr', name: 'Amira', role: 'The Velvet Claw', photo: 'assets/baddies/mira.jpg', shadow: 'assets/baddies/mira-shadow.jpg' },
     { nick: 'Tifa Prowl', name: 'Atifah', role: 'The List Lioness', photo: 'assets/baddies/tifa.jpg', shadow: 'assets/baddies/tifa-shadow.jpg' },
-    { nick: 'Syah Riot', name: 'Syahidah', role: 'The Laughing Leopard', photo: 'assets/baddies/syah.jpg', shadow: 'assets/baddies/syah-shadow.jpg' }
+    { nick: 'Ida Riot', name: 'Syahidah', role: 'The Laughing Leopard', photo: 'assets/baddies/syah.jpg', shadow: 'assets/baddies/syah-shadow.jpg' }
   ]
 };
