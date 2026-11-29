@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>The Baddie Files</title>
-<meta http-equiv="refresh" content="0; url=/invcard/">
+<script>
+  // Back to the cover. On github.io the site lives at /<repo name>/, so this works whatever the repo is called.
+  var base = /\.github\.io$/.test(location.hostname) ? '/' + (location.pathname.split('/')[1] || '') + '/' : '/';
+  location.replace(base);
+</script>
 <style>body{margin:0;background:#0D0B0A;color:#E2C27D;font-family:Georgia,serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:16px}</style>
 </head>
 <body>
-<p>Wrong trail. <a href="/invcard/" style="color:#E2C27D">Back to the den</a>.</p>
+<p>Wrong trail. <a id="home" href="/" style="color:#E2C27D">Back to the den</a>.</p>
+<script>document.getElementById('home').href = base;</script>
 </body>
 </html>
