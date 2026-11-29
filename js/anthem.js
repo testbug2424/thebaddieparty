@@ -7,7 +7,8 @@
  * Opened on its own, the invitation shows a sound button instead (body[data-anthem="button"]).
  *
  * Source: song.audioUrl if set (an MP3 in the repo), otherwise (or if the MP3 fails to load)
- * Apple's official 30-second preview of song.title by song.artist. Either way it loops.
+ * Apple's official 30-second preview of song.title by song.artist.
+ * It plays once (song.loop: true repeats it); after it ends, the sound button plays it again.
  */
 (function () {
   var song = (window.INVITE_CONFIG || {}).song || {};
@@ -18,7 +19,7 @@
   var label = song.title + ' · ' + song.artist;
   var buttonPage = document.body.getAttribute('data-anthem') === 'button';
   var audio = new Audio();
-  audio.loop = true;
+  audio.loop = !!song.loop;
   audio.preload = 'metadata'; // the song itself only downloads once the guest starts it
 
   var hasSource = false;   // the song's URL is known
@@ -88,7 +89,7 @@
 
   function setSource(url, credit) {
     creditUrl = credit || '';
-    audio.loop = true;
+    audio.loop = !!song.loop;
     audio.src = url;
     hasSource = true;
     if (wanted) play();
@@ -146,6 +147,10 @@
   });
   audio.addEventListener('play', render);
   audio.addEventListener('pause', render);
+  // Played to the end (song.loop off): the button goes back to "off"; a tap plays it again from the start.
+  audio.addEventListener('ended', function () {
+    if (hasSource && audio.ended) { wanted = false; render(); }
+  });
   // If the MP3 can't load, fall back to Apple's 30-second preview.
   var triedPreview = !song.audioUrl || !(song.title && song.artist);
   audio.addEventListener('error', function () {

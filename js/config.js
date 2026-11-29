@@ -42,8 +42,8 @@ window.INVITE_CONFIG = {
   // and keeps playing through the invitation. A round button turns it off and on.
   // audioUrl = the song file in the repo (anyone can download it from the public repo: see README).
   // Empty, or if the file fails to load = Apple's official 30-second preview of title + artist.
-  // Either way it loops. Set both audioUrl and title to '' to turn the music off.
-  song: { title: 'Maneater', artist: 'Nelly Furtado', audioUrl: 'assets/maneater.mp3' },
+  // loop: false = play once (the sound button plays it again); true = repeat. audioUrl and title '' = no music.
+  song: { title: 'Maneater', artist: 'Nelly Furtado', audioUrl: 'assets/maneater.mp3', loop: false },
 
   poisons: {
     A: { name: 'Seoul Savage', dish: 'Yangnyeom chicken with garlic asparagus and rice', photo: 'assets/poisons/seoul-savage.jpg' },

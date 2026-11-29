@@ -12,7 +12,7 @@ Everything changeable is in [`js/config.js`](js/config.js): passcode, date/time/
 
 ## Music
 The anthem starts when a guest taps **UNLOCK** (phones only allow sound after a tap) and keeps playing while they read: the invitation opens on top of the cover page instead of loading a new page. A round button turns it off and on.
-- It plays the full song from `assets/maneater.mp3` (`song.audioUrl`), looped. The file only downloads once a guest taps UNLOCK. If it can't load, Apple's official 30-second preview of `song.title` by `song.artist` takes over.
+- It plays the full song from `assets/maneater.mp3` (`song.audioUrl`) once; the sound button plays it again (`song.loop: true` repeats it instead). The file only downloads once a guest taps UNLOCK. If it can't load, Apple's official 30-second preview of `song.title` by `song.artist` takes over.
 - The repo is public, so anyone can download that MP3, and a copyright complaint can get GitHub to take the repo (and the invitation) down. To drop it: delete the file and set `audioUrl: ''` (the Apple preview takes over). It stays in the git history unless the history is rewritten.
 
 ## Before you share the link
