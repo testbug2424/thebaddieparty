@@ -1,6 +1,8 @@
-# invcard — The Baddie Files · Feral Affair
+# thebaddieparty — The Baddie Files · Feral Affair
 
 Online version of the Feral Affair birthday invitation card. Static site — plain HTML/CSS/JS, no build step.
+
+Live: https://testbug2424.github.io/thebaddieparty/ (this repo was called `invcard`; the old `/invcard/` link no longer works).
 
 | Page | What it does |
 |---|---|
