@@ -7,8 +7,8 @@ window.INVITE_CONFIG = {
   // NOTE: this is a client-side gate — it keeps casual visitors out, it is not security.
   passcode: 'UNTAMED',
 
-  // true  = photos & names hidden ("CLASSIFIED / Revealed on the night")
-  // false = show nicknames, names and titles
+  // true  = each baddie card is a scratch-off: guests rub away the CLASSIFIED silhouette to reveal her photo and name
+  // false = photos, nicknames and names shown straight away
   surpriseMode: true,
 
   // true = shows a "Reset submission" button after submitting (for testing only).
@@ -44,7 +44,7 @@ window.INVITE_CONFIG = {
   },
 
   // photo  = shown when surpriseMode is false.
-  // shadow = faceless silhouette shown when surpriseMode is true (also the fallback when photo is empty).
+  // shadow = faceless silhouette painted on the scratch-off foil when surpriseMode is true.
   baddies: [
     { nick: 'Isz Nadia', name: 'Nadia', role: 'Queen of the Den', photo: 'assets/baddies/nadia.jpg', shadow: 'assets/baddies/nadia-shadow.jpg' },
     { nick: 'Mimi Fang', name: 'Syamimi', role: 'The Pocket Panther', photo: 'assets/baddies/mimi.jpg', shadow: 'assets/baddies/mimi-shadow.jpg' },

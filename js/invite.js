@@ -42,19 +42,117 @@
   var veiled = !!cfg.surpriseMode;
   var meter = '<div class="baddie__meter-label">BADDIE METER</div>' +
     '<div class="meter" role="img" aria-label="Baddie meter: 5 out of 5">' + [1, 2, 3, 4, 5].map(function () { return paw(20); }).join('') + '</div>';
-  $('#baddies').innerHTML = cfg.baddies.map(function (b) {
-    var src = veiled ? (b.shadow || '') : (b.photo || b.shadow || '');
-    var alt = veiled ? 'A faceless baddie, classified' : b.name;
-    var photo = src ? '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy">' : '[Photo]';
-    var who = veiled
-      ? '<div class="italic muted" style="font-size:17px">Unmasked at the lunch</div>'
-      : '<div class="baddie__nick">' + esc(b.nick) + '</div><div class="baddie__name">' + esc(b.name) + '</div>';
+  $('#baddies').innerHTML = cfg.baddies.map(function (b, i) {
+    var names = '<div class="baddie__nick">' + esc(b.nick) + '</div><div class="baddie__name">' + esc(b.name) + '</div>';
+    var inner, who;
+    if (veiled) {
+      // Scratch-off: the photo sits under a canvas foil and only shows once she's revealed.
+      inner = (b.photo ? '<img src="' + esc(b.photo) + '" alt="' + esc(b.name) + '" hidden>' : '') +
+        '<canvas class="baddie__foil" data-foil="' + i + '" tabindex="0" role="img" ' +
+        'aria-label="Classified file. Scratch to reveal who she is, or press Enter."></canvas>';
+      who = '<div class="baddie__who" hidden>' + names + '</div><div class="baddie__hint">Scratch the file</div>';
+    } else {
+      inner = b.photo ? '<img src="' + esc(b.photo) + '" alt="' + esc(b.name) + '" loading="lazy">' : '[Photo]';
+      who = names;
+    }
     return '<li class="baddie">' +
-      '<div class="baddie__photo"><div class="baddie__inner">' + photo +
-      (veiled ? '<div class="baddie__veil" aria-hidden="true"><span>CLASSIFIED</span></div>' : '') + '</div></div>' +
+      '<div class="baddie__photo"><div class="baddie__inner">' + inner + '</div></div>' +
       who + meter +
       '<div class="baddie__role">' + esc(b.role) + '</div></li>';
   }).join('');
+  if (veiled) setupFoils();
+
+  /* ---------- scratch-off foil ---------- */
+  function setupFoils() {
+    var BRUSH = 30;
+
+    function reveal(card) {
+      if (card.classList.contains('is-revealed')) return;
+      card.classList.add('is-revealed');
+      var img = $('img', card); if (img) img.hidden = false;
+      $('.baddie__who', card).hidden = false;
+      $('.baddie__hint', card).hidden = true;
+      var foil = $('.baddie__foil', card);
+      foil.setAttribute('tabindex', '-1');
+      foil.setAttribute('aria-hidden', 'true');
+    }
+
+    function paint(foil) {
+      var card = foil.closest('.baddie');
+      if (card.classList.contains('is-revealed') || foil._scratched) return;
+      var b = cfg.baddies[+foil.getAttribute('data-foil')];
+      var w = foil.clientWidth || 160, h = foil.clientHeight || 158;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      foil.width = Math.round(w * dpr); foil.height = Math.round(h * dpr);
+      var c = foil.getContext('2d');
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.globalCompositeOperation = 'source-over';
+      c.fillStyle = '#0D0B0A'; c.fillRect(0, 0, w, h);
+      function stamp() {
+        var g = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.75);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.6)');
+        c.fillStyle = g; c.fillRect(0, 0, w, h);
+        c.save(); c.translate(w / 2, h / 2); c.rotate(-Math.PI / 4);
+        c.font = '600 19px Cinzel, Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.shadowColor = 'rgba(0,0,0,0.8)'; c.shadowBlur = 6; c.fillStyle = 'rgba(224,24,47,0.92)';
+        if ('letterSpacing' in c) c.letterSpacing = '4px';
+        c.fillText('CLASSIFIED', 0, 0); c.restore();
+      }
+      if (!b.shadow) { stamp(); return; }
+      var img = new Image();
+      img.onload = function () {
+        if (foil._scratched || card.classList.contains('is-revealed')) return;
+        var s = Math.max(w / img.naturalWidth, h / img.naturalHeight), dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+        c.drawImage(img, (w - dw) / 2, (h - dh) * 0.12, dw, dh); // same crop as the photo: center 12%
+        stamp();
+      };
+      img.onerror = stamp;
+      img.src = b.shadow;
+    }
+
+    function clearedEnough(foil) {
+      try {
+        var d = foil.getContext('2d').getImageData(0, 0, foil.width, foil.height).data, n = 0, clear = 0;
+        for (var k = 3; k < d.length; k += 64) { n++; if (d[k] < 40) clear++; }
+        return clear / n > 0.5;
+      } catch (e) { return (foil._moves || 0) > 70; }
+    }
+
+    $$('.baddie__foil').forEach(function (foil) {
+      var card = foil.closest('.baddie'), last = null, dragging = false;
+      function scratch(e) {
+        var r = foil.getBoundingClientRect(), p = { x: e.clientX - r.left, y: e.clientY - r.top };
+        var c = foil.getContext('2d');
+        c.globalCompositeOperation = 'destination-out';
+        c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = BRUSH;
+        c.beginPath();
+        if (last) { c.moveTo(last.x, last.y); c.lineTo(p.x, p.y); c.stroke(); }
+        else { c.arc(p.x, p.y, BRUSH / 2, 0, Math.PI * 2); c.fill(); }
+        last = p; foil._scratched = true; foil._moves = (foil._moves || 0) + 1;
+        if (foil._moves % 8 === 0 && clearedEnough(foil)) reveal(card);
+      }
+      foil.addEventListener('pointerdown', function (e) {
+        dragging = true; last = null;
+        try { foil.setPointerCapture(e.pointerId); } catch (err) {}
+        scratch(e);
+      });
+      foil.addEventListener('pointermove', function (e) { if (dragging) { e.preventDefault(); scratch(e); } });
+      function end() { if (!dragging) return; dragging = false; last = null; if (clearedEnough(foil)) reveal(card); }
+      foil.addEventListener('pointerup', end);
+      foil.addEventListener('pointercancel', end);
+      // Keyboard and screen-reader users can't scratch: Enter or Space reveals.
+      foil.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(card); }
+      });
+    });
+
+    function paintAll() { $$('.baddie__foil').forEach(paint); }
+    paintAll();
+    // Repaint once Cinzel has loaded so the stamp uses the real font (only foils nobody has touched).
+    if (document.fonts && document.fonts.load) document.fonts.load('600 19px Cinzel').then(paintAll, function () {});
+    var resizeTimer;
+    window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(paintAll, 150); });
+  }
 
   /* ---------- poison copy ---------- */
   $$('.poison').forEach(function (btn) {

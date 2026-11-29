@@ -195,17 +195,15 @@ h2.section-title { margin: 0; font-family: var(--display); font-weight: 500; fon
   font-size: 15px; color: var(--muted);
 }
 .baddie__inner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
-/* Surprise mode: silhouette photo + vignette + diagonal red stamp */
-.baddie__veil {
-  position: absolute; inset: 0; pointer-events: none;
-  box-shadow: inset 0 0 22px rgba(0, 0, 0, .6);
-  display: flex; align-items: center; justify-content: center;
+/* Surprise mode: scratch-off foil (silhouette + CLASSIFIED stamp, painted by js/invite.js) */
+.baddie__foil {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  touch-action: none; cursor: grab; transition: opacity .6s ease;
 }
-.baddie__veil span {
-  transform: rotate(-45deg); white-space: nowrap;
-  font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: 4px;
-  color: #e0182f; opacity: .92; text-shadow: 0 0 6px rgba(0, 0, 0, .8);
-}
+.baddie__foil:active { cursor: grabbing; }
+.baddie__foil:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.baddie.is-revealed .baddie__foil { opacity: 0; pointer-events: none; }
+.baddie__hint { font-style: italic; font-size: 17px; color: var(--muted); }
 .baddie__nick { font-family: var(--script); font-size: 26px; line-height: 1.1; color: var(--gold); }
 .baddie__name { font-size: 18px; font-weight: 500; line-height: 1.2; }
 .baddie__meter-label { font-family: var(--display); font-size: 12px; letter-spacing: 2px; color: var(--muted); margin-top: 4px; }
