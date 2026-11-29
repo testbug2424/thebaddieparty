@@ -40,7 +40,8 @@ window.INVITE_CONFIG = {
 
   // Soundtrack: a music button on the invitation opens a small YouTube player.
   // youtubeId is the part after "v=" in the YouTube link. Leave it empty to hide the button.
-  song: { youtubeId: 'TetZYe_WZBM', title: 'Maneater', artist: 'Nelly Furtado' },
+  // backupIds are tried in order if YouTube refuses to play youtubeId on other sites.
+  song: { youtubeId: 'TetZYe_WZBM', backupIds: ['PLolag3YSYU'], title: 'Maneater', artist: 'Nelly Furtado' },
 
   poisons: {
     A: { name: 'Seoul Savage', dish: 'Yangnyeom chicken with garlic asparagus and rice', photo: 'assets/poisons/seoul-savage.jpg' },
