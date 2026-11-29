@@ -8,7 +8,7 @@ Online version of the Feral Affair birthday invitation card. Static site — pla
 | `invite.html` | The invitation: letter, event details, Baddies of the Month, RSVP + meal choice. |
 
 ## Edit the event
-Everything changeable is in [`js/config.js`](js/config.js): passcode, date/time/venue, RSVP deadline, meal options, the six baddies (names, titles, optional photo URLs), `surpriseMode` (hide names/photos), `testMode`.
+Everything changeable is in [`js/config.js`](js/config.js): passcode, date/time/venue, RSVP deadline, meal options, the six baddies (names, titles, optional photo URLs), `surpriseMode` (scratch-off baddie cards), `testMode`, `song` (YouTube video for the music button).
 
 ## Before you share the link
 1. **Deploy the RSVP script** (RSVPs go to the Google Sheet; `whatsappNumber` is only the fallback when the sheet can't be reached) — see [`docs/rsvp-google-sheet.md`](docs/rsvp-google-sheet.md) and paste the `/exec` URL into `rsvpEndpoint`. Without it, answers never leave the guest's phone.

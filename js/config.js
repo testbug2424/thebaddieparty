@@ -38,6 +38,10 @@ window.INVITE_CONFIG = {
   // Works with or without rsvpEndpoint.
   whatsappNumber: '601124198132',
 
+  // Soundtrack: a music button on the invitation opens a small YouTube player.
+  // youtubeId is the part after "v=" in the YouTube link. Leave it empty to hide the button.
+  song: { youtubeId: 'TetZYe_WZBM', title: 'Maneater', artist: 'Nelly Furtado' },
+
   poisons: {
     A: { name: 'Seoul Savage', dish: 'Yangnyeom chicken with garlic asparagus and rice', photo: 'assets/poisons/seoul-savage.jpg' },
     B: { name: 'Tuscan Temptress', dish: 'Creamy Tuscan butter chicken with rice and spicy garlic broccoli', photo: 'assets/poisons/tuscan-temptress.jpg' }
