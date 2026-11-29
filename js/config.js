@@ -38,9 +38,12 @@ window.INVITE_CONFIG = {
   // Works with or without rsvpEndpoint.
   whatsappNumber: '601124198132',
 
-  // Soundtrack: a music button on the invitation opens a small YouTube player.
-  // youtubeId is the part after "v=" in the YouTube link. Leave it empty to hide the button.
-  song: { youtubeId: 'TetZYe_WZBM', title: 'Maneater', artist: 'Nelly Furtado' },
+  // The anthem: starts when the guest taps UNLOCK on the cover (phones only allow sound after a tap)
+  // and keeps playing through the invitation. A round button turns it off and on.
+  // audioUrl empty = Apple's official 30-second preview of title + artist, looped.
+  // Full song: add an MP3 to assets/ and set e.g. audioUrl: 'assets/maneater.mp3'
+  // (anyone can then download it from the public repo: see README). title '' turns the music off.
+  song: { title: 'Maneater', artist: 'Nelly Furtado', audioUrl: '' },
 
   poisons: {
     A: { name: 'Seoul Savage', dish: 'Yangnyeom chicken with garlic asparagus and rice', photo: 'assets/poisons/seoul-savage.jpg' },

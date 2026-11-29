@@ -8,7 +8,12 @@ Online version of the Feral Affair birthday invitation card. Static site — pla
 | `invite.html` | The invitation: letter, event details, Baddies of the Month, RSVP + meal choice. |
 
 ## Edit the event
-Everything changeable is in [`js/config.js`](js/config.js): passcode, date/time/venue, RSVP deadline, meal options, the six baddies (names, titles, optional photo URLs), `surpriseMode` (scratch-off baddie cards), `testMode`, `song` (YouTube video for the music button).
+Everything changeable is in [`js/config.js`](js/config.js): passcode, date/time/venue, RSVP deadline, meal options, the six baddies (names, titles, optional photo URLs), `surpriseMode` (scratch-off baddie cards), `testMode`, `song` (the anthem, see below).
+
+## Music
+The anthem starts when a guest taps **UNLOCK** (phones only allow sound after a tap) and keeps playing while they read: the invitation opens on top of the cover page instead of loading a new page. A round button turns it off and on.
+- By default it plays Apple's official 30-second preview of `song.title` by `song.artist`, looped, with an Apple Music credit.
+- For the full song, add an MP3 to `assets/` and set `song.audioUrl`. The repo is public, so anyone can download that file, and a copyright complaint can get GitHub to take the repo (and the invitation) down.
 
 ## Before you share the link
 1. **Deploy the RSVP script** (RSVPs go to the Google Sheet; `whatsappNumber` is only the fallback when the sheet can't be reached) — see [`docs/rsvp-google-sheet.md`](docs/rsvp-google-sheet.md) and paste the `/exec` URL into `rsvpEndpoint`. Without it, answers never leave the guest's phone.
